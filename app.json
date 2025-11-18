@@ -1,0 +1,19 @@
+{
+  "pages": [
+    "pages/index/index",
+    "pages/add-record/add-record",
+    "pages/logs/logs",
+    "pages/settings/settings"
+  ],
+  "window": {
+    "navigationBarTextStyle": "white",
+    "navigationBarTitleText": "现金为王",
+    "navigationBarBackgroundColor": "#2563eb",
+    "backgroundColor": "#f8f8f8"
+  },
+  "style": "v2",
+  "usingComponents": {},
+  "componentFramework": "glass-easel",
+  "sitemapLocation": "sitemap.json",
+  "lazyCodeLoading": "requiredComponents"
+}

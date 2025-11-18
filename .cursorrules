@@ -1,0 +1,191 @@
+# WeChat Mini Program - Accounting App Cursor Rules
+
+## Project Overview
+This is a WeChat Mini Program (微信小程序) for personal accounting/expense tracking. The app helps users record income/expense transactions and track their financial balance.
+
+## Technology Stack
+- **Framework**: WeChat Mini Program native framework (WXML, WXSS, JavaScript)
+- **Component Framework**: Glass-Easel
+- **Backend**: RESTful API with JWT authentication
+- **Language**: JavaScript (ES5/ES6 compatible with WeChat runtime)
+
+## Project Structure
+```
+cf_mp/
+├── app.js                    # App entry, handles login
+├── app.json                  # Global configuration
+├── app.wxss                  # Global styles
+├── pages/                    # Page directories
+│   ├── index/               # Home page (balance display)
+│   ├── add-record/          # Add record page
+│   ├── logs/                # Logs/history page
+│   └── settings/            # Settings/profile page
+├── utils/
+│   ├── api.js               # API utilities (JWT auth, request wrapper)
+│   └── util.js              # Common utilities
+└── design/                  # UI design mockups
+```
+
+## File Naming Conventions
+- Page files: `{page-name}.js`, `{page-name}.wxml`, `{page-name}.wxss`, `{page-name}.json`
+- Use kebab-case for page names (e.g., `add-record`, not `addRecord`)
+- Utility files: camelCase (e.g., `api.js`, `util.js`)
+
+## Code Style Guidelines
+
+### Page Structure
+Each page should follow this structure:
+```javascript
+// pages/example/example.js
+const { api } = require('../../utils/api.js')
+
+Page({
+  data: {
+    // Page data
+  },
+  
+  onLoad() {
+    // Initialization
+  },
+  
+  onShow() {
+    // Refresh data when page shows
+  },
+  
+  // Event handlers
+  handleEvent(e) {
+    // Handler logic
+  }
+})
+```
+
+### API Usage
+- Always use the `api` object from `utils/api.js` for API calls
+- All API calls return Promises
+- Handle loading states with `wx.showLoading()` and `wx.hideLoading()`
+- Show error messages with `wx.showToast()`
+- API responses follow format: `{ success: boolean, data: {...}, error: string }`
+
+Example:
+```javascript
+api.getUserInfo()
+  .then(res => {
+    // Handle success
+  })
+  .catch(err => {
+    wx.showToast({
+      title: err.message || '操作失败',
+      icon: 'none'
+    })
+  })
+```
+
+### Authentication
+- JWT tokens are stored in local storage with key `auth_token`
+- Use `getToken()` and `clearToken()` from `utils/api.js`
+- Most API endpoints require authentication (except `/api/login` and `/api/health`)
+- Token expiration returns 401, which should trigger re-login
+
+### Styling (WXSS)
+- Use `rpx` units (responsive pixels): 750rpx = screen width
+- Color scheme:
+  - Primary blue: `#3b82f6`, `#2563eb`
+  - Success green: `#4CAF50`
+  - Error red: `#FF5252`
+  - Background: `#f5f5f5`
+  - Text: `#333` (primary), `#666` (secondary), `#999` (tertiary)
+- Border radius: `16rpx` for cards, `12rpx` for inputs/buttons
+- Common patterns:
+  - Cards: white background, `16rpx` border-radius, shadow
+  - Inputs: `28rpx` padding, `12rpx` border-radius
+  - Buttons: `26-34rpx` padding, `16rpx` border-radius
+
+### WXML Patterns
+- Use `wx:for` for lists with `wx:key` attribute
+- Use `{{}}` for data binding
+- Use `bindtap` for click events, `bindinput` for input events
+- Conditional rendering: `wx:if`, `wx:elif`, `wx:else`
+- Block components: `<block>` for grouping without extra DOM nodes
+
+### Data Formatting
+- Amounts: Always format to 2 decimal places using `.toFixed(2)`
+- Dates: Format as `YYYY-MM-DD HH:mm:ss` for display
+- Use helper functions in page files for formatting (e.g., `formatDate()`, `formatDateTime()`)
+
+## API Endpoints Reference
+Key endpoints (see `API_SPEC.md` for full details):
+- `POST /api/login` - Login (no auth required)
+- `GET /api/user/me` - Get current user info (auth required)
+- `GET /api/balance` - Get monthly balance (auth required)
+- `POST /api/record` - Add record (auth required)
+- `GET /api/records` - Get records list (auth required)
+
+## Common Patterns
+
+### Loading States
+```javascript
+wx.showLoading({ title: '加载中...', mask: true })
+// ... async operation
+wx.hideLoading()
+```
+
+### Error Handling
+```javascript
+.catch(err => {
+  console.error('Operation failed', err)
+  wx.hideLoading()
+  wx.showToast({
+    title: err.message || '操作失败',
+    icon: 'none'
+  })
+})
+```
+
+### Navigation
+- Use `wx.navigateTo()` for forward navigation
+- Use `wx.navigateBack()` to go back
+- Use `wx.reLaunch()` for logout (resets navigation stack)
+
+### Input Validation
+- Amounts: Must be > 0, support decimals (max 2 decimal places)
+- Text inputs: Trim whitespace, validate length if needed
+- Show validation errors immediately with `wx.showToast()`
+
+## UI/UX Guidelines
+- Show loading indicators for async operations
+- Provide immediate feedback for user actions (success/error toasts)
+- Use consistent spacing: `20rpx`, `24rpx`, `30rpx` for margins/padding
+- Cards should have subtle shadows: `0 8rpx 20rpx rgba(0,0,0,0.06)`
+- Use gradient backgrounds for headers: `linear-gradient(135deg, #3b82f6 0%, #2563eb 100%)`
+
+## Language & Localization
+- UI text is in Chinese (Simplified)
+- Code comments can be in English or Chinese
+- Variable names in English (camelCase)
+- API field names: snake_case (e.g., `show_name`, `login_name`, `profit_rate`)
+
+## Best Practices
+1. **Always handle errors**: Wrap API calls in try-catch or use `.catch()`
+2. **Show loading states**: Use `wx.showLoading()` for async operations
+3. **Validate inputs**: Check required fields and format before submission
+4. **Refresh data**: Use `onShow()` to refresh data when returning to a page
+5. **Consistent styling**: Follow existing color scheme and spacing patterns
+6. **Clean code**: Keep functions focused, use descriptive names
+7. **Storage**: Use `wx.setStorageSync()` / `wx.getStorageSync()` for local data
+8. **Token management**: Always check token existence before API calls
+
+## When Adding New Features
+1. Check `API_SPEC.md` for available endpoints
+2. Add new API methods to `utils/api.js` following existing patterns
+3. Create page files in `pages/{page-name}/` directory
+4. Register new pages in `app.json`
+5. Follow existing styling patterns from `design/` folder
+6. Test authentication flow for protected endpoints
+
+## Common Gotchas
+- WeChat Mini Program doesn't support all ES6+ features
+- `rpx` units are relative to 750px design width
+- Storage has size limits (10MB per app)
+- Network requests must use HTTPS in production
+- `wx.request()` doesn't support all HTTP methods (use GET/POST primarily)
+

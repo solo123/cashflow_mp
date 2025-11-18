@@ -1,0 +1,68 @@
+<!--pages/add-record/add-record.wxml-->
+<view class="container">
+  <!-- 顶部标题 -->
+  <view class="header">
+    <view class="back-btn" bindtap="goBack">
+      <text>‹</text>
+    </view>
+    <text class="title">添加记录</text>
+  </view>
+
+  <!-- 收支类型切换 -->
+  <view class="type-switch">
+    <view class="switch-option {{type === 'income' ? 'active income-active' : ''}}" bindtap="switchType" data-type="income">
+      <text>收入</text>
+    </view>
+    <view class="switch-option {{type === 'expense' ? 'active expense-active' : ''}}" bindtap="switchType" data-type="expense">
+      <text>支出</text>
+    </view>
+  </view>
+
+  <!-- 备注输入 -->
+  <view class="input-section">
+    <text class="input-label">备注（可选）</text>
+    <input
+      class="input-field note-input"
+      type="text"
+      placeholder="添加备注信息"
+      value="{{note}}"
+      bindinput="onNoteInput"
+    />
+  </view>
+  
+  <!-- 金额输入 -->
+  <view class="input-section">
+    <text class="input-label">金额</text>
+    <view class="amount-wrapper">
+      <text class="currency">¥</text>
+      <input
+        class="input-field amount-input"
+        type="digit"
+        placeholder="0.00"
+        value="{{amount}}"
+        bindinput="onAmountInput"
+      />
+    </view>
+  </view>
+
+  <!-- 语音输入按钮 -->
+  <view class="input-section">
+    <button 
+      class="voice-btn {{isRecording ? 'recording' : ''}}" 
+      bindtouchstart="startVoiceRecording"
+      bindtouchend="stopVoiceRecording"
+      bindtouchcancel="stopVoiceRecording"
+    >
+      {{isRecording ? '录音中...' : '按住说话'}}
+    </button>
+  </view>
+
+  
+
+
+
+  <!-- 确认记账按钮 -->
+  <view class="submit-btn {{type === 'income' ? 'btn-income' : 'btn-expense'}}" bindtap="submitRecord">
+    <text>确认记账</text>
+  </view>
+</view>

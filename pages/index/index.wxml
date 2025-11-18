@@ -1,0 +1,96 @@
+<!--index.wxml-->
+<view class="container">
+  <!-- 顶部统计卡片 -->
+  <view class="stats-card">
+    <!-- 背景装饰圆圈 -->
+    <view class="bg-circle bg-circle-1"></view>
+    <view class="bg-circle bg-circle-2"></view>
+
+    <mp-icon type="success" size="24"></mp-icon>
+
+    <view class="stats-row">
+      <!-- 本月利润 -->
+      <view class="stats-item">
+        <text class="stats-label">本月利润 (元)</text>
+        <text class="stats-value">{{monthProfit}}</text>
+        <view class="stats-detail">
+          <text class="stats-icon expense-icon">↘</text>
+          <text class="stats-text">支出</text>
+          <text class="stats-amount">{{monthExpense}}</text>
+        </view>
+      </view>
+
+      <!-- 本月余额 -->
+      <view class="stats-item">
+        <text class="stats-label">本月余额 (元)</text>
+        <text class="stats-value">{{monthBalance}}</text>
+        <view class="stats-detail">
+          <view class="stats-detail">
+          <text class="stats-icon income-icon">↗</text>
+          <text class="stats-text">收入</text>
+          <text class="stats-amount">{{monthIncome}}</text>
+        </view>
+        </view>
+      </view>
+    </view>
+  </view>
+
+  <!-- 按住录音输入按钮 -->
+  <view class="voice-input-section">
+    <button 
+      class="voice-input-btn {{isRecording ? 'recording' : ''}}" 
+      bindtouchstart="startVoiceRecording"
+      bindtouchend="stopVoiceRecording"
+      bindtouchcancel="stopVoiceRecording"
+    >
+      {{isRecording ? '录音中...' : '按住录音输入'}}
+    </button>
+  </view>
+
+  <!-- 交易记录列表 -->
+  <view class="records-container">
+    <block wx:for="{{recordGroups}}" wx:key="date">
+      <!-- 日期分组标题 -->
+      <view class="date-group">
+        <text class="date-label">{{item.dateLabel}}</text>
+      </view>
+
+      <!-- 该日期下的记录 -->
+      <block wx:for="{{item.records}}" wx:key="id" wx:for-item="record">
+        <view class="record-item">
+          <view class="record-left">
+            <view class="record-icon {{record.type === 'income' ? 'icon-income' : 'icon-expense'}}">
+              <text class="icon-text">{{record.type === 'income' ? '↗' : '↘'}}</text>
+            </view>
+            <text class="record-category">{{record.category}}</text>
+          </view>
+
+          <view class="record-right">
+            <view class="record-amount-wrapper">
+              <text class="record-amount {{record.type === 'income' ? 'amount-income' : 'amount-expense'}}">
+                {{record.type === 'income' ? '+' : '-'}}¥{{record.amount}}
+              </text>
+              <text wx:if="{{record.profit}}" class="record-profit">利润: ¥{{record.profit}}</text>
+            </view>
+          </view>
+        </view>
+      </block>
+    </block>
+  </view>
+
+  <!-- 底部导航栏 -->
+  <view class="tabbar">
+    <view class="tab-item {{currentTab === 'detail' ? 'active' : ''}}" bindtap="switchTab" data-tab="detail">
+      <text class="tab-icon">🏠</text>
+      <text class="tab-text">明细</text>
+    </view>
+    <view class="tab-item {{currentTab === 'stats' ? 'active' : ''}}" bindtap="switchTab" data-tab="stats">
+      <text class="tab-icon">🕐</text>
+      <text class="tab-text">统计</text>
+    </view>
+    <view class="tab-item {{currentTab === 'profile' ? 'active' : ''}}" bindtap="switchTab" data-tab="profile">
+      <text class="tab-icon">👤</text>
+      <text class="tab-text">我的</text>
+    </view>
+  </view>
+</view>

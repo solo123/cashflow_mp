@@ -1,0 +1,181 @@
+/* pages/add-record/add-record.wxss */
+page {
+  background: #f5f5f5;
+}
+
+.container {
+  min-height: 100vh;
+  padding-bottom: 40rpx;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+/* 顶部标题 */
+.header {
+  background: #fff;
+  padding: 30rpx 40rpx;
+  text-align: center;
+  border-bottom: 1rpx solid #f0f0f0;
+  position: relative;
+  width: 100%;
+  box-sizing: border-box;
+}
+
+.back-btn {
+  position: absolute;
+  left: 30rpx;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 60rpx;
+  height: 60rpx;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.back-btn text {
+  font-size: 48rpx;
+  color: #3b82f6;
+  font-weight: 300;
+}
+
+.title {
+  font-size: 34rpx;
+  font-weight: 600;
+  color: #333;
+}
+
+/* 收支类型切换 */
+.type-switch {
+  margin: 30rpx 30rpx 20rpx;
+  background: #fff;
+  border-radius: 16rpx;
+  padding: 8rpx;
+  display: flex;
+  gap: 8rpx;
+  width: calc(100% - 60rpx);
+  box-sizing: border-box;
+}
+
+.switch-option {
+  flex: 1;
+  padding: 24rpx 0;
+  text-align: center;
+  border-radius: 12rpx;
+  transition: all 0.3s;
+}
+
+.switch-option text {
+  font-size: 30rpx;
+  color: #666;
+}
+
+.switch-option.active text {
+  color: #fff;
+  font-weight: 500;
+}
+
+.switch-option.income-active {
+  background: #4CAF50;
+}
+
+.switch-option.expense-active {
+  background: #FF5252;
+}
+
+/* 输入区域 */
+.input-section {
+  margin: 0 30rpx 24rpx;
+  background: #fff;
+  border-radius: 16rpx;
+  padding: 30rpx;
+  width: calc(100% - 60rpx);
+  box-sizing: border-box;
+}
+
+.input-label {
+  font-size: 28rpx;
+  color: #666;
+  display: block;
+  margin-bottom: 20rpx;
+}
+
+.amount-wrapper {
+  display: flex;
+  align-items: center;
+}
+
+.currency {
+  font-size: 48rpx;
+  font-weight: bold;
+  color: #333;
+  margin-right: 8rpx;
+}
+
+.input-field {
+  font-size: 32rpx;
+  color: #333;
+  flex: 1;
+}
+
+.amount-input {
+  font-size: 56rpx;
+  font-weight: bold;
+  color: #333;
+}
+
+.note-input {
+  font-size: 30rpx;
+}
+
+/* 语音输入按钮 */
+.voice-btn {
+  width: 100%;
+  padding: 28rpx 0;
+  background: #3b82f6;
+  color: #fff;
+  border-radius: 12rpx;
+  font-size: 30rpx;
+  border: none;
+}
+
+.voice-btn.recording {
+  background: #FF5252;
+  animation: pulse 1s infinite;
+}
+
+@keyframes pulse {
+  0%, 100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.7;
+  }
+}
+
+/* 类别相关样式已移除 */
+
+/* 确认记账按钮 */
+.submit-btn {
+  margin: 40rpx 30rpx 30rpx;
+  padding: 34rpx 0;
+  border-radius: 16rpx;
+  text-align: center;
+  box-shadow: 0 8rpx 16rpx rgba(0, 0, 0, 0.15);
+  width: calc(100% - 60rpx);
+  box-sizing: border-box;
+}
+
+.btn-income {
+  background: #4CAF50;
+}
+
+.btn-expense {
+  background: #FF5252;
+}
+
+.submit-btn text {
+  font-size: 32rpx;
+  color: #fff;
+  font-weight: 500;
+}

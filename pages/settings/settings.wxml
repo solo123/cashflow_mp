@@ -1,0 +1,90 @@
+<!-- pages/settings/settings.wxml -->
+<view class="page">
+  <!-- 顶部信息头部 -->
+  <view class="header">
+    <view class="header-content">
+      <view class="avatar-wrap">
+        <image class="avatar" src="{{avatar}}" mode="aspectFill"></image>
+      </view>
+      <view class="user-info">
+        <text class="name">{{showName}}</text>
+        <text class="login">登录名：{{loginName}}</text>
+        <text class="last-login">上次登录：{{lastLoginText}}</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 信息卡片 -->
+  <view class="card list">
+    <view class="list-item tappable" bindtap="openEditDialog" data-field="showName">
+      <text class="label">用户名</text>
+      <view class="right">
+        <text class="value">{{showName}}</text>
+        <text class="chevron">›</text>
+      </view>
+    </view>
+    <view class="list-item tappable" bindtap="openEditDialog" data-field="loginName">
+      <text class="label">用户登录名</text>
+      <view class="right">
+        <text class="value">{{loginName}}</text>
+        <text class="chevron">›</text>
+      </view>
+    </view>
+    <view class="list-item tappable" bindtap="onResetPassword">
+      <text class="label">重置密码</text>
+      <text class="chevron">›</text>
+    </view>
+    <view class="list-item tappable" bindtap="openProfitDialog">
+      <text class="label">利润率</text>
+      <view class="right">
+        <text class="value">{{profitRateDisplay}}</text>
+        <text class="chevron">›</text>
+      </view>
+    </view>
+  </view>
+
+  <!-- 操作列表 -->
+  <view class="card list">
+
+    <view class="list-item tappable danger" bindtap="onLogout">
+      <text class="label">退出登录</text>
+      <text class="chevron">›</text>
+    </view>
+  </view>
+
+  <!-- 统一编辑弹层 -->
+  <view wx:if="{{showEditDialog}}" class="dialog-mask" bindtap="closeEditDialog">
+    <view class="dialog-content" catchtap="stopPropagation">
+      <view class="dialog-header">
+        <text class="dialog-title">编辑{{editFieldName}}</text>
+      </view>
+      <view class="dialog-body">
+        <input
+          class="dialog-input"
+          type="text"
+          placeholder="请输入{{editFieldName}}"
+          value="{{editValue}}"
+          bindinput="onEditInput"
+        />
+      </view>
+      <view class="dialog-footer">
+        <button class="dialog-btn cancel" bindtap="closeEditDialog">取消</button>
+        <button class="dialog-btn confirm" bindtap="saveEdit">保存</button>
+      </view>
+    </view>
+  </view>
+
+  <!-- 利润率编辑弹层 -->
+  <view wx:if="{{showProfitDialog}}" class="dialog-mask" bindtap="closeProfitDialog">
+    <view class="dialog" catchtap="noop">
+      <text class="dialog-title">设置利润率(%)</text>
+      <input class="dialog-input" type="digit" placeholder="例如 10.00" value="{{profitInput}}" bindinput="onProfitInput" />
+      <view class="dialog-actions">
+        <button class="dialog-btn cancel" bindtap="closeProfitDialog">取消</button>
+        <button class="dialog-btn confirm" bindtap="confirmProfit">确定</button>
+      </view>
+    </view>
+  </view>
+</view>
+
+
